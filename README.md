@@ -1,6 +1,6 @@
-# Computer Vision Projects - template
+# Camera Lab
 
-[![CI](https://github.com/imranbsh13/cv-template/actions/workflows/ci.yml/badge.svg)](https://github.com/imranbsh13/cv-template/actions/workflows/ci.yml)
+[![CI](https://github.com/imranbsh13/camera-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/imranbsh13/camera-lab/actions/workflows/ci.yml)
 
 Starter template for my computer vision projects. Every new project begins from here with
 a typed Python package, tests, linting, type checks, Docker and CI already working.
@@ -11,8 +11,8 @@ It ships one small, fully tested CV utility: bounding-box area and IoU
 ## Quick start
 
 ```bash
-git clone git@github.com:imranbsh13/cv-template.git
-cd cv-template
+git clone git@github.com:imranbsh13/camera-lab.git
+cd camera-lab
 uv sync
 uv run pytest
 ```
@@ -42,7 +42,7 @@ and blocked the merge.
 ## Project layout
 
 ```
-src/cv_template/   the package (boxes.py: box_area, iou)
+src/camera_lab/   the package (boxes.py: box_area, iou)
 tests/             pytest tests
 Dockerfile         image that runs the test suite
 .github/workflows/ CI definition
@@ -51,7 +51,7 @@ Dockerfile         image that runs the test suite
 ## Starting a new project from this template
 
 1. On GitHub, click **Use this template** → **Create a new repository**.
-2. Rename the package folder `src/cv_template` and the `name` in `pyproject.toml`.
+2. Rename the package folder `src/camera_lab` and the `name` in `pyproject.toml`.
 3. Run `uv sync` and `uv run pytest` to confirm everything still passes.
 
 ## Tools

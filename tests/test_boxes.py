@@ -1,6 +1,6 @@
 import pytest
 
-from cv_template.boxes import Box, box_area, iou
+from camera_lab.boxes import Box, box_area, iou
 
 
 @pytest.mark.parametrize(
