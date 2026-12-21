@@ -54,3 +54,26 @@ def test_matches_opencv_project_points() -> None:
     )  # zeros = no lens distortion
 
     np.testing.assert_allclose(ours, np.asarray(theirs).reshape(-1, 2), atol=1e-9)
+
+
+def test_k1_distortion_matches_hand_calculation() -> None:
+    dist = np.array([-0.2, 0.0, 0.0, 0.0, 0.0])
+    points = np.array(
+        [[0.25, 0.1, 1.0], [0.6, 0.35, 1.0]]
+    )  # Z = 1, so x, y are already normalised
+    uv = project_points(points, K, np.eye(3), np.zeros(3), dist)
+    np.testing.assert_allclose(uv, [[886.375, 458.55], [1182.1, 676.225]])
+
+
+def test_distortion_matches_opencv() -> None:
+    rng = np.random.default_rng(seed=1)
+    points = rng.uniform(-0.5, 0.5, size=(100, 3))
+    rvec = np.array([0.1, -0.2, 0.3])
+    tvec = np.array([0.1, -0.05, 3.0])
+    dist = np.array([-0.2, 0.05, 0.001, -0.002, 0.01])  # k1, k2, p1, p2, k3
+    R, _ = cv2.Rodrigues(rvec)
+
+    ours = project_points(points, K, np.asarray(R, dtype=np.float64), tvec, dist)
+    theirs, _ = cv2.projectPoints(points, rvec, tvec, K, dist)
+
+    np.testing.assert_allclose(ours, np.asarray(theirs).reshape(-1, 2), atol=1e-9)
